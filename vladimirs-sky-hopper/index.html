@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vladimir's Sky Hopper</title>
+<meta name="description" content="A kids' flying game: pilot a little plane from capital to capital and visit all 197 capitals of the world.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛩️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ecranul de start -->
+<div class="overlay start" id="start">
+  <div class="start-card">
+    <canvas id="start-art" width="360" height="170" aria-hidden="true"></canvas>
+    <p class="eyebrow">197 capitals · 6 continents</p>
+    <h1>Vladimir's<br><span>Sky Hopper</span></h1>
+    <p class="lead">Jump in your little plane and hop from capital to capital! Catch coins, dodge the birds and storm clouds, and collect a stamp from every capital in the world.</p>
+    <div class="start-buttons">
+      <button class="btn primary" id="start-btn">Let's fly! 🛩️</button>
+      <button class="btn ghost" id="new-btn" hidden>New trip from Lisbon</button>
+    </div>
+    <p class="how">Fly with <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd> · on a tablet, touch and slide your finger</p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span aria-hidden="true">🛩️</span> Vladimir's <b>Sky Hopper</b></div>
+    <div class="chips">
+      <span class="chip" id="chip-caps" title="Capitals visited">🏛️ 1 / 197</span>
+      <span class="chip gold" id="chip-coins" title="Coins">🪙 0</span>
+    </div>
+    <button class="icon" id="passport-btn" aria-label="Passport">📒</button>
+    <button class="icon" id="sound-btn" aria-label="Sound">🔊</button>
+  </header>
+
+  <main class="main">
+    <section class="map-wrap" id="map-wrap">
+      <svg id="map" role="img" aria-label="World map with all the capitals"></svg>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="map-controls">
+        <button class="icon" id="zoom-in" aria-label="Zoom in">➕</button>
+        <button class="icon" id="zoom-out" aria-label="Zoom out">➖</button>
+        <button class="icon" id="zoom-home" aria-label="Show the whole world">🗺️</button>
+      </div>
+      <div class="legend"><span><i class="lg cur"></i>You are here</span><span><i class="lg new"></i>Not visited</span><span><i class="lg done"></i>Visited</span></div>
+    </section>
+
+    <aside class="panel">
+      <div class="here">
+        <div class="flag big" id="here-flag"></div>
+        <div>
+          <div class="label">You are in</div>
+          <div class="here-name" id="here-name"></div>
+          <div class="here-country" id="here-country"></div>
+        </div>
+      </div>
+
+      <div class="dest" id="dest" hidden>
+        <div class="flag" id="dest-flag"></div>
+        <div class="dest-info">
+          <div class="label">Next stop</div>
+          <div class="dest-name" id="dest-name"></div>
+          <div class="dest-km" id="dest-km"></div>
+        </div>
+        <button class="btn primary" id="fly-btn">Fly! ✈️</button>
+      </div>
+
+      <div class="pick">
+        <div class="search">
+          <input id="search" type="search" placeholder="Find a capital or a country…" autocomplete="off" spellcheck="false">
+          <button class="btn small" id="random-btn" title="Pick a surprise capital">🎲 Surprise</button>
+        </div>
+        <div class="regions" id="regions"></div>
+        <label class="only-new"><input type="checkbox" id="only-new"> Only capitals I haven't visited</label>
+        <ul class="list" id="list"></ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Zborul (mini-jocul) -->
+<div class="flight" id="flight" hidden>
+  <canvas id="sky"></canvas>
+  <div class="flight-ui">
+    <button class="icon" id="flight-sound" aria-label="Sound">🔊</button>
+    <button class="btn small ghost-dark" id="skip-btn">Land now ⏩</button>
+  </div>
+</div>
+
+<!-- Sosirea -->
+<div class="overlay" id="arrive" hidden>
+  <div class="card arrive-card">
+    <div class="stamp-anim" id="arrive-stamp">NEW STAMP!</div>
+    <div class="flag huge" id="arrive-flag"></div>
+    <p class="eyebrow" id="arrive-eyebrow">Welcome to</p>
+    <h2 id="arrive-name"></h2>
+    <p class="arrive-sub" id="arrive-sub"></p>
+    <div class="stats">
+      <div><b id="arrive-coins">0</b><span>coins caught</span></div>
+      <div><b id="arrive-km">0</b><span>km flown</span></div>
+      <div><b id="arrive-count">0</b><span>capitals visited</span></div>
+    </div>
+    <p class="arrive-extra" id="arrive-extra"></p>
+    <button class="btn primary" id="arrive-ok">Back to the map 🗺️</button>
+  </div>
+</div>
+
+<!-- Pașaportul -->
+<div class="overlay" id="passport" hidden>
+  <div class="card passport-card">
+    <button class="icon close" id="passport-close" aria-label="Close">✖</button>
+    <h2>📒 My passport</h2>
+    <div class="stats">
+      <div><b id="pp-caps">0</b><span>capitals</span></div>
+      <div><b id="pp-coins">0</b><span>coins</span></div>
+      <div><b id="pp-km">0</b><span>km flown</span></div>
+      <div><b id="pp-flights">0</b><span>flights</span></div>
+    </div>
+    <div class="conts" id="pp-conts"></div>
+    <h3>Stamps</h3>
+    <div class="stamps" id="pp-stamps"></div>
+  </div>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/world-110m.js"></script>
+<script src="data/capitals.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
