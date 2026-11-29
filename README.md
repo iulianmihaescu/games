@@ -5,3 +5,4 @@
 - [🚀 Vladimir's Space Adventure](vladimirs-space-adventure/) – pilotează o rachetă printre planetele Sistemului Solar (în engleză).
 - [🧱 Vladimir and Zeno – World of Minecraft](vladimir-and-zeno/) – joc de construit cu blocuri, fără violență: Timișoara (BIST) și Madeira (ISM), în engleză.
 - [✈️ Vladimir & Leo World Explorers](vladimir-and-leo/) – zboară din Madeira spre capitalele și marile orașe ale Europei și ale lumii (în engleză).
+- [🛩️ Vladimir's Sky Hopper](vladimirs-sky-hopper/) – joc de zbor în stil platformă: zboară cu avionul prin toate cele 197 de capitale ale lumii, prinde monede și ocolește păsările (în engleză).
