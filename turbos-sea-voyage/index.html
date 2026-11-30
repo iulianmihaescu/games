@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turbo's Sea Voyage</title>
+<meta name="description" content="A kids' boat game: sail with Turbo the otter captain to the main ports of every country, across oceans, seas, canals and rivers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ecranul de start -->
+<div class="overlay start" id="start">
+  <div class="start-card">
+    <canvas id="start-art" width="380" height="190" aria-hidden="true"></canvas>
+    <p class="eyebrow" id="start-eyebrow">Ports · oceans · seas · canals · rivers</p>
+    <h1>Turbo's<br><span>Sea Voyage</span></h1>
+    <p class="lead">Turbo the otter captain loves going fast! Sail his little boat to the main ports of every country in the world — across oceans and seas, through famous canals and up the great rivers.</p>
+    <div class="start-buttons">
+      <button class="btn primary" id="start-btn">Let's sail! 🚢</button>
+      <button class="btn ghost" id="new-btn" hidden>New trip from Madeira</button>
+    </div>
+    <p class="how">Steer with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> · hold <kbd>Space</kbd> for TURBO · on a tablet, touch and slide</p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span aria-hidden="true">🚢</span> Turbo's <b>Sea Voyage</b></div>
+    <div class="chips">
+      <span class="chip" id="chip-ports" title="Ports visited">⚓ 1</span>
+      <span class="chip blue" id="chip-waters" title="Waters explored">🌊 0</span>
+      <span class="chip gold" id="chip-coins" title="Coins">🪙 0</span>
+    </div>
+    <button class="icon" id="logbook-btn" aria-label="Captain's logbook">📒</button>
+    <button class="icon" id="sound-btn" aria-label="Sound">🔊</button>
+  </header>
+
+  <main class="main">
+    <section class="map-wrap" id="map-wrap">
+      <svg id="map" role="img" aria-label="World map with ports, rivers and canals"></svg>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="map-controls">
+        <button class="icon" id="zoom-in" aria-label="Zoom in">➕</button>
+        <button class="icon" id="zoom-out" aria-label="Zoom out">➖</button>
+        <button class="icon" id="zoom-home" aria-label="Show the whole world">🗺️</button>
+      </div>
+      <div class="legend">
+        <span><i class="lg cur"></i>Turbo is here</span><span><i class="lg new"></i>New port</span><span><i class="lg done"></i>Visited</span>
+        <span><i class="lg river"></i>Rivers &amp; canals</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="here">
+        <div class="flag big" id="here-flag"></div>
+        <div>
+          <div class="label">Turbo is in</div>
+          <div class="here-name" id="here-name"></div>
+          <div class="here-country" id="here-country"></div>
+        </div>
+      </div>
+
+      <div class="dest" id="dest" hidden>
+        <div class="dest-top">
+          <div class="flag" id="dest-flag"></div>
+          <div class="dest-info">
+            <div class="label">Next port</div>
+            <div class="dest-name" id="dest-name"></div>
+            <div class="dest-km" id="dest-km"></div>
+          </div>
+          <button class="btn primary" id="sail-btn">Sail! ⚓</button>
+        </div>
+        <div class="via" id="dest-via"></div>
+      </div>
+
+      <div class="pick">
+        <div class="search">
+          <input id="search" type="search" placeholder="Find a port or a country…" autocomplete="off" spellcheck="false">
+          <button class="btn small" id="random-btn" title="Pick a surprise port">🎲 Surprise</button>
+        </div>
+        <div class="regions" id="regions"></div>
+        <div class="filters">
+          <label><input type="checkbox" id="only-new"> Only new ports</label>
+          <label><input type="checkbox" id="only-river"> Only river &amp; lake ports</label>
+        </div>
+        <ul class="list" id="list"></ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Călătoria (mini-jocul) -->
+<div class="voyage" id="voyage" hidden>
+  <canvas id="sea"></canvas>
+  <div class="voyage-ui">
+    <button class="icon" id="voyage-sound" aria-label="Sound">🔊</button>
+    <button class="btn small ghost-dark" id="skip-btn">Arrive now ⏩</button>
+  </div>
+  <button class="turbo-btn" id="turbo-btn" aria-label="Turbo boost">🚀<span>TURBO</span></button>
+</div>
+
+<!-- Sosirea -->
+<div class="overlay" id="arrive" hidden>
+  <div class="card arrive-card">
+    <div class="stamp-anim" id="arrive-stamp">NEW PORT!</div>
+    <div class="flag huge" id="arrive-flag"></div>
+    <p class="eyebrow">Welcome to</p>
+    <h2 id="arrive-name"></h2>
+    <p class="arrive-sub" id="arrive-sub"></p>
+    <div class="stats">
+      <div><b id="arrive-coins">0</b><span>coins caught</span></div>
+      <div><b id="arrive-km">0</b><span>km sailed</span></div>
+      <div><b id="arrive-count">0</b><span>ports visited</span></div>
+    </div>
+    <p class="label waters-label">Turbo sailed through</p>
+    <div class="waters" id="arrive-waters"></div>
+    <p class="arrive-extra" id="arrive-extra"></p>
+    <button class="btn primary" id="arrive-ok">Back to the map 🗺️</button>
+  </div>
+</div>
+
+<!-- Jurnalul de bord -->
+<div class="overlay" id="logbook" hidden>
+  <div class="card logbook-card">
+    <button class="icon close" id="logbook-close" aria-label="Close">✖</button>
+    <h2>📒 Captain's logbook</h2>
+    <div class="stats">
+      <div><b id="lb-ports">0</b><span>ports</span></div>
+      <div><b id="lb-countries">0</b><span>countries</span></div>
+      <div><b id="lb-waters">0</b><span>waters</span></div>
+      <div><b id="lb-coins">0</b><span>coins</span></div>
+      <div><b id="lb-km">0</b><span>km sailed</span></div>
+    </div>
+    <div class="conts" id="lb-conts"></div>
+    <h3>🌊 Waters explored</h3>
+    <div class="waters" id="lb-waters-list"></div>
+    <h3>⚓ Port stamps</h3>
+    <div class="stamps" id="lb-stamps"></div>
+  </div>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/world-50m.js"></script>
+<script src="data/water.js"></script>
+<script src="data/waterways.js"></script>
+<script src="data/ports.js"></script>
+<script src="router.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
