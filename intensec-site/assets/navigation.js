@@ -1,3 +1,8 @@
+// Keep the footer copyright year current.
+document.querySelectorAll("[data-current-year]").forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
+
 (() => {
   const header = document.querySelector(".site-header");
   if (!header) return;
