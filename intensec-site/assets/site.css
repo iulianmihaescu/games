@@ -990,3 +990,28 @@ main:focus {
     grid-column: 1 / -1;
   }
 }
+
+/* LinkedIn links */
+.li-icon {
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 0.45rem;
+}
+.footer-social {
+  margin-top: 1rem;
+}
+.footer-social .li-icon {
+  color: #fff;
+}
+.person > a {
+  display: block;
+}
+.person > a img {
+  transition: opacity 0.2s;
+}
+.person > a:hover img {
+  opacity: 0.88;
+}
+.person .text-link .li-icon {
+  color: #0a66c2;
+}
