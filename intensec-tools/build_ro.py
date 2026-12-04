@@ -1,104 +1,65 @@
-"""Build the Romanian version of the INTENSEC site (intensec-site/ro/) from the English pages.
+"""Build the standalone Romanian INTENSEC site (intensec-site-ro/, for intensec.ro)
+from the English site (intensec-site/, for intensec.eu).
 
-Usage: python3 build_ro.py
+Usage: python3 intensec-tools/build_ro.py
 Every English text must have an entry in ro_dict.RO; the build stops and lists any that are missing.
+The output folder is recreated on each run: edit the English site or the dictionary, not the output.
 """
-import glob, html, os, posixpath, re, sys
+import glob, html, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from seg import walk
 from ro_dict import RO
 
-SITE = os.path.join(os.path.dirname(HERE), "intensec-site")
-BASE = "https://intensec.eu/"
-SKIP_URL = re.compile(r"^(?:[a-z]+:|#|/)", re.I)
+ROOT = os.path.dirname(HERE)
+EN_SITE = os.path.join(ROOT, "intensec-site")
+RO_SITE = os.path.join(ROOT, "intensec-site-ro")
+EN_BASE, RO_BASE = "https://intensec.eu/", "https://intensec.ro/"
 
 def esc_text(s): return html.escape(s, quote=False)
 def esc_attr(s): return html.escape(s, quote=True)
 
-def url_path(rel):  # "about/index.html" -> "about/"
-    return rel[: -len("index.html")]
-
-def lang_link(href, code, label, name):
-    return (f'<a class="nav-lang" href="{href}" hreflang="{code}" lang="{code}" '
-            f'aria-label="{name}">{label}</a>')
-
-def alternates(rel):
-    p = url_path(rel)
-    return (f'\n    <link rel="alternate" hreflang="en" href="{BASE}{p}" />'
-            f'\n    <link rel="alternate" hreflang="ro" href="{BASE}ro/{p}" />'
-            f'\n    <link rel="alternate" hreflang="x-default" href="{BASE}{p}" />')
-
-pages = sorted(os.path.relpath(f, SITE) for f in glob.glob(SITE + "/**/index.html", recursive=True)
-               if not os.path.relpath(f, SITE).startswith("ro/"))
+pages = sorted(os.path.relpath(f, EN_SITE) for f in glob.glob(EN_SITE + "/**/index.html", recursive=True))
 missing = set()
-
+outputs = {}
 for rel in pages:
-    depth = rel.count("/")
-    en_path = os.path.join(SITE, rel)
-    src = open(en_path, encoding="utf-8").read()
-
-    # --- English page: add hreflang alternates and the RO switch (once) ---
-    if 'hreflang="ro"' not in src:
-        src = re.sub(r'(<link rel="canonical"[^>]*/>)', lambda m: m.group(1) + alternates(rel), src, count=1)
-        to_ro = "../" * depth + "ro/" + rel
-        src = re.sub(r'(<a class="nav-contact"[^>]*>[^<]*</a>)',
-                     lambda m: m.group(1) + "\n          " + lang_link(to_ro, "ro", "RO", "Versiunea în limba română"),
-                     src, count=1)
-        open(en_path, "w", encoding="utf-8").write(src)
-
-    # --- Romanian page ---
+    src = open(os.path.join(EN_SITE, rel), encoding="utf-8").read()
     def tr(v, raw, attr=False):
         if v not in RO:
             missing.add(v)
             return raw
         return esc_attr(RO[v]) if attr else esc_text(RO[v])
     out = walk(src, lambda v, r: tr(v, r), lambda v, r: tr(v, r, True))
-
-    # language, canonical, og:url, og:locale
     out = out.replace('<html lang="en">', '<html lang="ro">', 1)
-    out = re.sub(r'(<link rel="canonical" href=")' + re.escape(BASE), r"\g<1>" + BASE + "ro/", out, count=1)
-    out = re.sub(r'(<meta\s+property="og:url"\s+content=")' + re.escape(BASE), r"\g<1>" + BASE + "ro/", out, count=1)
+    out = out.replace(EN_BASE, RO_BASE)  # canonical, og:url, og:image, twitter:image
     if "og:locale" not in out:
         out = re.sub(r'(<meta property="og:type"[^>]*/>)',
                      r'\1\n    <meta property="og:locale" content="ro_RO" />', out, count=1)
-
-    # relative URLs: assets go one level further up; pages stay inside ro/
-    page_dir = posixpath.dirname(rel)
-    def fix(m):
-        attr, url = m.group(1), m.group(2)
-        if SKIP_URL.match(url):
-            return m.group(0)
-        target = posixpath.normpath(posixpath.join(page_dir, url))
-        if target.startswith("assets/") or target in ("robots.txt", "sitemap.xml"):
-            url = "../" + url
-        return f'{attr}="{url}"'
-    out = re.sub(r'\b(href|src)="([^"]*)"', fix, out)
-
-    # swap the language switch: RO page links back to the English page
-    to_en = "../" * (depth + 1) + rel
-    out = re.sub(r'<a class="nav-lang"[^>]*>RO</a>',
-                 lang_link(to_en, "en", "EN", "English version"), out, count=1)
-
-    dest = os.path.join(SITE, "ro", rel)
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, "w", encoding="utf-8").write(out)
+    outputs[rel] = out
 
 if missing:
-    print("MISSING TRANSLATIONS:")
+    print("MISSING TRANSLATIONS (add them to ro_dict.py):")
     for m in sorted(missing):
         print(" -", m)
     sys.exit(1)
 
-# sitemap with both languages
-urls = [url_path(r) for r in pages]
-sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for p in urls:
-    for loc in (BASE + p, BASE + "ro/" + p):
-        sm.append(f"  <url><loc>{loc}</loc>"
-                  f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{p}"/>'
-                  f'<xhtml:link rel="alternate" hreflang="ro" href="{BASE}ro/{p}"/></url>')
+if os.path.isdir(RO_SITE):
+    shutil.rmtree(RO_SITE)
+shutil.copytree(os.path.join(EN_SITE, "assets"), os.path.join(RO_SITE, "assets"))
+for rel, out in outputs.items():
+    dest = os.path.join(RO_SITE, rel)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(out)
+
+# Romanian labels for the mobile menu button
+js = os.path.join(RO_SITE, "assets", "navigation.js")
+s = open(js, encoding="utf-8").read()
+s = s.replace('open ? "Close" : "Menu"', 'open ? "Închide" : "Meniu"')
+open(js, "w", encoding="utf-8").write(s)
+
+open(os.path.join(RO_SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {RO_BASE}sitemap.xml\n")
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sm += [f"  <url><loc>{RO_BASE}{rel[:-len('index.html')]}</loc></url>" for rel in pages]
 sm.append("</urlset>\n")
-open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
-print(f"Built {len(pages)} Romanian pages.")
+open(os.path.join(RO_SITE, "sitemap.xml"), "w").write("\n".join(sm))
+print(f"Built {len(pages)} Romanian pages in {RO_SITE}")

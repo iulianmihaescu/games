@@ -1,31 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://intensec.eu/about/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/"/></url>
-  <url><loc>https://intensec.eu/ro/about/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/"/></url>
-  <url><loc>https://intensec.eu/about/international-footprint/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/international-footprint/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/international-footprint/"/></url>
-  <url><loc>https://intensec.eu/ro/about/international-footprint/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/international-footprint/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/international-footprint/"/></url>
-  <url><loc>https://intensec.eu/about/leadership/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/leadership/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/leadership/"/></url>
-  <url><loc>https://intensec.eu/ro/about/leadership/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/about/leadership/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/about/leadership/"/></url>
-  <url><loc>https://intensec.eu/clients/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/clients/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/clients/"/></url>
-  <url><loc>https://intensec.eu/ro/clients/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/clients/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/clients/"/></url>
-  <url><loc>https://intensec.eu/clients/testimonials/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/clients/testimonials/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/clients/testimonials/"/></url>
-  <url><loc>https://intensec.eu/ro/clients/testimonials/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/clients/testimonials/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/clients/testimonials/"/></url>
-  <url><loc>https://intensec.eu/contact/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/contact/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/contact/"/></url>
-  <url><loc>https://intensec.eu/ro/contact/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/contact/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/contact/"/></url>
-  <url><loc>https://intensec.eu/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/"/></url>
-  <url><loc>https://intensec.eu/ro/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/"/></url>
-  <url><loc>https://intensec.eu/services/classified-projects/facility-security-clearance/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/classified-projects/facility-security-clearance/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/classified-projects/facility-security-clearance/"/></url>
-  <url><loc>https://intensec.eu/ro/services/classified-projects/facility-security-clearance/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/classified-projects/facility-security-clearance/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/classified-projects/facility-security-clearance/"/></url>
-  <url><loc>https://intensec.eu/services/classified-projects/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/classified-projects/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/classified-projects/"/></url>
-  <url><loc>https://intensec.eu/ro/services/classified-projects/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/classified-projects/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/classified-projects/"/></url>
-  <url><loc>https://intensec.eu/services/cleared-it-teams/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/cleared-it-teams/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/cleared-it-teams/"/></url>
-  <url><loc>https://intensec.eu/ro/services/cleared-it-teams/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/cleared-it-teams/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/cleared-it-teams/"/></url>
-  <url><loc>https://intensec.eu/services/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/"/></url>
-  <url><loc>https://intensec.eu/ro/services/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/"/></url>
-  <url><loc>https://intensec.eu/services/red-teaming/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/red-teaming/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/red-teaming/"/></url>
-  <url><loc>https://intensec.eu/ro/services/red-teaming/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/red-teaming/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/red-teaming/"/></url>
-  <url><loc>https://intensec.eu/services/red-teaming/vapt/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/red-teaming/vapt/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/red-teaming/vapt/"/></url>
-  <url><loc>https://intensec.eu/ro/services/red-teaming/vapt/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/red-teaming/vapt/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/red-teaming/vapt/"/></url>
-  <url><loc>https://intensec.eu/services/strategic-consultancy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/strategic-consultancy/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/strategic-consultancy/"/></url>
-  <url><loc>https://intensec.eu/ro/services/strategic-consultancy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://intensec.eu/services/strategic-consultancy/"/><xhtml:link rel="alternate" hreflang="ro" href="https://intensec.eu/ro/services/strategic-consultancy/"/></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://intensec.eu/</loc></url>
+  <url><loc>https://intensec.eu/services/</loc></url>
+  <url><loc>https://intensec.eu/services/red-teaming/</loc></url>
+  <url><loc>https://intensec.eu/services/red-teaming/vapt/</loc></url>
+  <url><loc>https://intensec.eu/services/classified-projects/</loc></url>
+  <url><loc>https://intensec.eu/services/classified-projects/facility-security-clearance/</loc></url>
+  <url><loc>https://intensec.eu/services/cleared-it-teams/</loc></url>
+  <url><loc>https://intensec.eu/services/strategic-consultancy/</loc></url>
+  <url><loc>https://intensec.eu/about/</loc></url>
+  <url><loc>https://intensec.eu/about/leadership/</loc></url>
+  <url><loc>https://intensec.eu/about/international-footprint/</loc></url>
+  <url><loc>https://intensec.eu/clients/</loc></url>
+  <url><loc>https://intensec.eu/clients/testimonials/</loc></url>
+  <url><loc>https://intensec.eu/contact/</loc></url>
 </urlset>

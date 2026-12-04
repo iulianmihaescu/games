@@ -8,3 +8,4 @@
 - [🛩️ Vladimir's Sky Hopper](vladimirs-sky-hopper/) – joc de zbor în stil platformă: zboară cu avionul prin toate cele 197 de capitale ale lumii, prinde monede și ocolește păsările (în engleză).
 - [🚢 Turbo's Sea Voyage](turbos-sea-voyage/) – navighează cu vaporașul vidrei Turbo spre porturile principale ale fiecărei țări, pe oceane, mări, canale și fluvii, pe rute reale (în engleză).
 - [🛡️ INTENSEC](intensec-site/) – site static (HTML/CSS), deschide `intensec-site/index.html`.
+- [🛡️ INTENSEC RO](intensec-site-ro/) – versiunea în română pentru intensec.ro, generată cu `python3 intensec-tools/build_ro.py`.

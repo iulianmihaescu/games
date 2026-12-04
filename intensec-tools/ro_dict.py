@@ -1,7 +1,4 @@
 RO = {
-# language switch (replaced by the build)
-"RO": "RO",
-"Versiunea în limba română": "Versiunea în limba română",
 "+": "+",
 "+32 2 886 02 55": "+32 2 886 02 55",
 "+40 371 121 121": "+40 371 121 121",
