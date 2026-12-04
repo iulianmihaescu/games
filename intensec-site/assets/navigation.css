@@ -421,3 +421,33 @@
     transition: none;
   }
 }
+
+/* Language switch (EN / RO) */
+.nav-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--nav-paper);
+  font:
+    600 0.9rem/1 "IBM Plex Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.nav-lang:hover,
+.nav-lang:focus-visible {
+  color: var(--nav-gold);
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .nav-lang {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}

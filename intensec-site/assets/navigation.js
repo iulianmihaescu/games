@@ -27,7 +27,8 @@ document.querySelectorAll("[data-current-year]").forEach((el) => {
   function setMobileOpen(open) {
     cancelHover();
     menuButton.setAttribute("aria-expanded", String(open));
-    menuLabel.textContent = open ? "Close" : "Menu";
+    const ro = document.documentElement.lang === "ro";
+    menuLabel.textContent = open ? (ro ? "Închide" : "Close") : ro ? "Meniu" : "Menu";
     if (!open) closeGroups();
   }
 
