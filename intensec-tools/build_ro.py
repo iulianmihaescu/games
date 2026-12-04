@@ -5,7 +5,7 @@ Usage: python3 intensec-tools/build_ro.py
 Every English text must have an entry in ro_dict.RO; the build stops and lists any that are missing.
 The output folder is recreated on each run: edit the English site or the dictionary, not the output.
 """
-import glob, html, os, re, shutil, sys
+import glob, html, os, posixpath, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from seg import walk
@@ -15,6 +15,45 @@ ROOT = os.path.dirname(HERE)
 EN_SITE = os.path.join(ROOT, "intensec-site")
 RO_SITE = os.path.join(ROOT, "intensec-site-ro")
 EN_BASE, RO_BASE = "https://intensec.eu/", "https://intensec.ro/"
+
+# Romanian page addresses (English folder -> Romanian folder). Each maps one folder level to one,
+# so asset paths keep the same depth.
+SLUGS = {
+    "": "",
+    "about/": "despre/",
+    "about/international-footprint/": "despre/prezenta-internationala/",
+    "about/leadership/": "despre/conducere/",
+    "clients/": "clienti/",
+    "clients/testimonials/": "clienti/testimoniale/",
+    "contact/": "contact/",
+    "services/": "servicii/",
+    "services/classified-projects/": "servicii/proiecte-clasificate/",
+    "services/classified-projects/facility-security-clearance/": "servicii/proiecte-clasificate/certificat-securitate-industriala/",
+    "services/cleared-it-teams/": "servicii/echipe-it-autorizate/",
+    "services/red-teaming/": "servicii/red-teaming/",
+    "services/red-teaming/vapt/": "servicii/red-teaming/vapt/",
+    "services/strategic-consultancy/": "servicii/consultanta-strategica/",
+}
+SKIP_URL = re.compile(r"^(?:[a-z]+:|#|/)", re.I)
+
+def ro_rel(en_rel):  # "about/index.html" -> "despre/index.html"
+    return SLUGS[en_rel[: -len("index.html")]] + "index.html"
+
+def relink(out, en_rel):
+    """Point every relative link to a page at its Romanian address."""
+    en_dir, ro_dir = posixpath.dirname(en_rel), posixpath.dirname(ro_rel(en_rel))
+    def fix(m):
+        url = m.group(2)
+        if SKIP_URL.match(url):
+            return m.group(0)
+        path, frag = (url.split("#", 1) + [""])[:2]
+        target = posixpath.normpath(posixpath.join(en_dir, path))
+        if not target.endswith("index.html"):
+            return m.group(0)  # an asset: same place, same depth
+        target = "" if target == "index.html" else target
+        new = posixpath.relpath(ro_rel(target or "index.html"), ro_dir or ".")
+        return f'{m.group(1)}="{new}{"#" + frag if frag else ""}"'
+    return re.sub(r'\b(href)="([^"]*)"', fix, out)
 
 def esc_text(s): return html.escape(s, quote=False)
 def esc_attr(s): return html.escape(s, quote=True)
@@ -31,7 +70,10 @@ for rel in pages:
         return esc_attr(RO[v]) if attr else esc_text(RO[v])
     out = walk(src, lambda v, r: tr(v, r), lambda v, r: tr(v, r, True))
     out = out.replace('<html lang="en">', '<html lang="ro">', 1)
-    out = out.replace(EN_BASE, RO_BASE)  # canonical, og:url, og:image, twitter:image
+    p_en, p_ro = rel[: -len("index.html")], SLUGS[rel[: -len("index.html")]]
+    out = out.replace(f'"{EN_BASE}{p_en}"', f'"{RO_BASE}{p_ro}"')  # canonical, og:url
+    out = out.replace(EN_BASE, RO_BASE)  # og:image, twitter:image
+    out = relink(out, rel)
     if "og:locale" not in out:
         out = re.sub(r'(<meta property="og:type"[^>]*/>)',
                      r'\1\n    <meta property="og:locale" content="ro_RO" />', out, count=1)
@@ -47,7 +89,7 @@ if os.path.isdir(RO_SITE):
     shutil.rmtree(RO_SITE)
 shutil.copytree(os.path.join(EN_SITE, "assets"), os.path.join(RO_SITE, "assets"))
 for rel, out in outputs.items():
-    dest = os.path.join(RO_SITE, rel)
+    dest = os.path.join(RO_SITE, ro_rel(rel))
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(out)
 
@@ -59,7 +101,7 @@ open(js, "w", encoding="utf-8").write(s)
 
 open(os.path.join(RO_SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {RO_BASE}sitemap.xml\n")
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += [f"  <url><loc>{RO_BASE}{rel[:-len('index.html')]}</loc></url>" for rel in pages]
+sm += [f"  <url><loc>{RO_BASE}{SLUGS[rel[:-len('index.html')]]}</loc></url>" for rel in pages]
 sm.append("</urlset>\n")
 open(os.path.join(RO_SITE, "sitemap.xml"), "w").write("\n".join(sm))
 print(f"Built {len(pages)} Romanian pages in {RO_SITE}")

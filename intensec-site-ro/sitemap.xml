@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://intensec.ro/about/</loc></url>
-  <url><loc>https://intensec.ro/about/international-footprint/</loc></url>
-  <url><loc>https://intensec.ro/about/leadership/</loc></url>
-  <url><loc>https://intensec.ro/clients/</loc></url>
-  <url><loc>https://intensec.ro/clients/testimonials/</loc></url>
+  <url><loc>https://intensec.ro/despre/</loc></url>
+  <url><loc>https://intensec.ro/despre/prezenta-internationala/</loc></url>
+  <url><loc>https://intensec.ro/despre/conducere/</loc></url>
+  <url><loc>https://intensec.ro/clienti/</loc></url>
+  <url><loc>https://intensec.ro/clienti/testimoniale/</loc></url>
   <url><loc>https://intensec.ro/contact/</loc></url>
   <url><loc>https://intensec.ro/</loc></url>
-  <url><loc>https://intensec.ro/services/classified-projects/facility-security-clearance/</loc></url>
-  <url><loc>https://intensec.ro/services/classified-projects/</loc></url>
-  <url><loc>https://intensec.ro/services/cleared-it-teams/</loc></url>
-  <url><loc>https://intensec.ro/services/</loc></url>
-  <url><loc>https://intensec.ro/services/red-teaming/</loc></url>
-  <url><loc>https://intensec.ro/services/red-teaming/vapt/</loc></url>
-  <url><loc>https://intensec.ro/services/strategic-consultancy/</loc></url>
+  <url><loc>https://intensec.ro/servicii/proiecte-clasificate/certificat-securitate-industriala/</loc></url>
+  <url><loc>https://intensec.ro/servicii/proiecte-clasificate/</loc></url>
+  <url><loc>https://intensec.ro/servicii/echipe-it-autorizate/</loc></url>
+  <url><loc>https://intensec.ro/servicii/</loc></url>
+  <url><loc>https://intensec.ro/servicii/red-teaming/</loc></url>
+  <url><loc>https://intensec.ro/servicii/red-teaming/vapt/</loc></url>
+  <url><loc>https://intensec.ro/servicii/consultanta-strategica/</loc></url>
 </urlset>
