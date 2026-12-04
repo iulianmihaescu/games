@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from seg import walk
 from ro_dict import RO
+from legal import main_html
 
 ROOT = os.path.dirname(HERE)
 EN_SITE = os.path.join(ROOT, "intensec-site")
@@ -33,7 +34,11 @@ SLUGS = {
     "services/red-teaming/": "servicii/red-teaming/",
     "services/red-teaming/vapt/": "servicii/red-teaming/vapt/",
     "services/strategic-consultancy/": "servicii/consultanta-strategica/",
+    "privacy/": "confidentialitate/",
+    "terms/": "termeni-si-conditii/",
 }
+# Legal pages: the Romanian main content is written in legal.py (different operator, law and authority)
+LEGAL = {"privacy/index.html": "privacy", "terms/index.html": "terms"}
 SKIP_URL = re.compile(r"^(?:[a-z]+:|#|/)", re.I)
 
 def ro_rel(en_rel):  # "about/index.html" -> "despre/index.html"
@@ -63,6 +68,8 @@ missing = set()
 outputs = {}
 for rel in pages:
     src = open(os.path.join(EN_SITE, rel), encoding="utf-8").read()
+    if rel in LEGAL:
+        src = re.sub(r"<main[\s\S]*?</main>", "<!--RO-MAIN-->", src, count=1)
     def tr(v, raw, attr=False):
         if v not in RO:
             missing.add(v)
@@ -74,6 +81,8 @@ for rel in pages:
     out = out.replace(f'"{EN_BASE}{p_en}"', f'"{RO_BASE}{p_ro}"')  # canonical, og:url
     out = out.replace(EN_BASE, RO_BASE)  # og:image, twitter:image
     out = relink(out, rel)
+    if rel in LEGAL:
+        out = out.replace("<!--RO-MAIN-->", main_html(LEGAL[rel], "ro"), 1)
     if "og:locale" not in out:
         out = re.sub(r'(<meta property="og:type"[^>]*/>)',
                      r'\1\n    <meta property="og:locale" content="ro_RO" />', out, count=1)

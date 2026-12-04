@@ -1,4 +1,12 @@
 RO = {
+"Privacy policy": "Politica de confidențialitate",
+"Terms and conditions": "Termeni și condiții",
+"Privacy Policy | INTENSEC": "Politica de confidențialitate | INTENSEC",
+"Terms and Conditions | INTENSEC": "Termeni și condiții | INTENSEC",
+"How intensec.eu handles personal data: no cookies, no analytics and no tracking. Server logs and enquiries by email or phone, and your rights under the GDPR.":
+ "Cum prelucrează intensec.ro datele personale: fără cookie-uri, fără instrumente de analiză sau urmărire. Jurnalele serverului, solicitările prin e-mail sau telefon și drepturile dumneavoastră conform GDPR.",
+"The terms that apply to your use of the intensec.eu website, including intellectual property, acceptable use and liability.":
+ "Termenii care se aplică utilizării site-ului intensec.ro, inclusiv proprietatea intelectuală, utilizarea acceptabilă și răspunderea.",
 "+": "+",
 "+32 2 886 02 55": "+32 2 886 02 55",
 "+40 371 121 121": "+40 371 121 121",
