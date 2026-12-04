@@ -21,8 +21,9 @@ PRIVACY = {
                  "and it has no forms.",
         "sections": [
             ("Who we are", [
-                "In this policy, “INTENSEC”, “we” and “us” mean INTENSEC, the operator of intensec.eu and the "
-                "controller of the personal data described below.",
+                "intensec.eu is operated by INTENSEC RO SRL (tax ID RO36918540) and INTENSEC RESEARCH DEVELOPMENT "
+                "SRL (tax ID RO39776512). In this policy, “INTENSEC”, “we” and “us” mean these two companies, as "
+                "controllers of the personal data described below.",
                 ["Brussels office: 2–4 Rond-point Schuman, Level 6, 1040 Brussels, Belgium",
                  "Email: office@intensec.eu",
                  "Phone: +32 2 886 02 55"],
@@ -111,8 +112,9 @@ PRIVACY = {
                  "de analiză sau de urmărire și nu conține formulare.",
         "sections": [
             ("Cine suntem", [
-                "În această politică, „INTENSEC”, „noi” și „ne” înseamnă INTENSEC, operatorul site-ului intensec.ro "
-                "și operatorul datelor cu caracter personal descrise mai jos.",
+                "Site-ul intensec.ro este operat de INTENSEC RO SRL (CIF RO36918540) și INTENSEC RESEARCH DEVELOPMENT "
+                "SRL (CIF RO39776512). În această politică, „INTENSEC”, „noi” și „ne” înseamnă aceste două societăți, "
+                "în calitate de operatori ai datelor cu caracter personal descrise mai jos.",
                 ["Biroul din București: Drumul Nisipoasa nr. 46–52, Sector 1, 013997 București, România",
                  "E-mail: office@intensec.ro",
                  "Telefon: +40 371 121 121"],
@@ -203,8 +205,10 @@ TERMS = {
                  "If you do not agree with them, please do not use the website.",
         "sections": [
             ("About the website", [
-                "intensec.eu is operated by INTENSEC, 2–4 Rond-point Schuman, Level 6, 1040 Brussels, Belgium, "
-                "office@intensec.eu. It presents our company and our services in defence, security and cybersecurity.",
+                "intensec.eu is operated by INTENSEC RO SRL (tax ID RO36918540) and INTENSEC RESEARCH DEVELOPMENT SRL "
+                "(tax ID RO39776512), together “INTENSEC”. Contact: 2–4 Rond-point Schuman, Level 6, 1040 Brussels, "
+                "Belgium, office@intensec.eu. The website presents our company and our services in defence, "
+                "security and cybersecurity.",
             ]),
             ("Information only", [
                 "The content of this website is general information about INTENSEC and its services. It is not "
@@ -268,9 +272,10 @@ TERMS = {
                  "Dacă nu sunteți de acord cu ei, vă rugăm să nu folosiți site-ul.",
         "sections": [
             ("Despre site", [
-                "Site-ul intensec.ro este operat de INTENSEC, Drumul Nisipoasa nr. 46–52, Sector 1, 013997 București, "
-                "România, office@intensec.ro. Site-ul prezintă compania noastră și serviciile noastre în domeniile "
-                "apărării, securității și securității cibernetice.",
+                "Site-ul intensec.ro este operat de INTENSEC RO SRL (CIF RO36918540) și INTENSEC RESEARCH DEVELOPMENT "
+                "SRL (CIF RO39776512), denumite împreună „INTENSEC”. Contact: Drumul Nisipoasa nr. 46–52, Sector 1, "
+                "013997 București, România, office@intensec.ro. Site-ul prezintă compania noastră și serviciile "
+                "noastre în domeniile apărării, securității și securității cibernetice.",
             ]),
             ("Caracter informativ", [
                 "Conținutul acestui site reprezintă informații generale despre INTENSEC și serviciile sale. Nu "
