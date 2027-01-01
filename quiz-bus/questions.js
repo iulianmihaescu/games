@@ -1,6 +1,7 @@
 // Question bank. Each question: [question, CORRECT answer, wrong, wrong, wrong, fact shown afterwards].
 // The correct answer is always written first here; the game shuffles the four options.
-// Inside each subject, questions go from easier (about age 6-7) to harder (about age 10).
+// Each subject has 100 questions: the ones here plus the ones in questions/<subject>.js.
+// Levels: 0 easy (about age 6-7), 1 medium (about 8), 2 hard (about 9-10).
 const SUBJECTS = [
 { id: "maths", no: 1, name: "Maths", topics: "Times tables, fractions, shapes", color: "#1d5fc4", questions: [
 ["What is 7 + 8?", "15", "14", "16", "13", "Double 7 is 14, and one more makes 15."],
@@ -178,28 +179,7 @@ const SUBJECTS = [
 ["Which country are the Great Highland bagpipes from?", "Scotland", "Brazil", "India", "Japan", "The player squeezes a bag to push air through the pipes."],
 ["How many beats does a semibreve last?", "4", "1", "2", "8", "One semibreve lasts as long as four crotchets."]
 ]},
-{ id: "french", no: 9, name: "French", topics: "Greetings, numbers, colours", color: "#3a4fa3", questions: [
-["What does “bonjour” mean?", "Hello", "Goodbye", "Please", "Sorry", "In the evening, people say “bonsoir”."],
-["How do you say “thank you” in French?", "Merci", "Oui", "Non", "Salut", "“Merci beaucoup” means “thank you very much”."],
-["Which number is “trois”?", "3", "2", "10", "13", "Un, deux, trois: one, two, three."],
-["What colour is “rouge”?", "Red", "Blue", "Yellow", "Green", "The French flag is bleu, blanc, rouge."],
-["Which animal is “un chat”?", "A cat", "A dog", "A bird", "A horse", "The “t” is silent, so it sounds like “sha”."],
-["What does “au revoir” mean?", "Goodbye", "Good morning", "Good luck", "Thank you", "It means something like “until we see each other again”."],
-["Which number comes after “neuf”?", "dix", "huit", "sept", "cinq", "Neuf is 9 and dix is 10."],
-["What is “le chien” in English?", "The dog", "The cat", "The rabbit", "The fish", "A puppy is “un chiot”."],
-["What is the French word for “yellow”?", "jaune", "vert", "noir", "rose", "Vert is green, noir is black and rose is pink."],
-["How would you answer “Comment t'appelles-tu ?”", "Je m'appelle Sam.", "J'ai dix ans.", "Ça va bien.", "J'aime les pommes.", "The question means “What is your name?”"],
-["What does “J'ai dix ans” mean?", "I am ten years old", "I have two dogs", "I live in Paris", "I am very tired", "In French you say “I have ten years”."],
-["Which day is “lundi”?", "Monday", "Sunday", "Friday", "Wednesday", "It comes from “lune”, the moon, just like Moon-day."],
-["Which food is “le pain”?", "Bread", "Cheese", "Chicken", "Apple", "A long French loaf is called a baguette."],
-["What is “ma mère” in English?", "My mother", "My father", "My sister", "My brother", "“Mon père” means “my father”."],
-["What does “Il pleut” mean?", "It is raining", "It is sunny", "It is snowing", "It is windy", "“Il neige” means “it is snowing”."],
-["Which month is “août”?", "August", "April", "October", "January", "In French, months do not start with a capital letter."],
-["Which number is “vingt”?", "20", "12", "5", "50", "Vingt-et-un is 21."],
-["What does “J'aime le chocolat” mean?", "I like chocolate", "I make chocolate", "I sell chocolate", "I do not like chocolate", "“Je n'aime pas” means “I do not like”."],
-["Where would you go to find “la bibliothèque”?", "The library", "The bakery", "The swimming pool", "The station", "A bookshop is “une librairie”, which can be confusing."],
-["Which word goes with a feminine noun, as in “___ table”?", "la", "le", "les", "un", "French nouns are masculine (le) or feminine (la)."]
-]},
+{ id: "portuguese", no: 9, name: "Portuguese", topics: "Greetings, numbers, animals", color: "#3a4fa3", questions: [] }, // all in questions/portuguese.js
 { id: "re", no: 10, name: "World Religions", topics: "Festivals, places, stories", color: "#7a2f86", questions: [
 ["Which festival celebrates the birth of Jesus?", "Christmas", "Easter", "Diwali", "Hanukkah", "Most Christians celebrate it on 25 December."],
 ["Where do Muslims go to pray together?", "A mosque", "A synagogue", "A church", "A gurdwara", "Many mosques have a tower called a minaret."],
@@ -223,3 +203,11 @@ const SUBJECTS = [
 ["What is the kara, one of the Five Ks worn by many Sikhs?", "A steel bracelet", "A wooden comb", "A long scarf", "A prayer book", "Its circle shape is a reminder that God has no beginning or end."]
 ]}
 ];
+// Of the questions above, the first 7 in a subject are easy, the next 7 medium and the rest hard.
+SUBJECTS.forEach(s => { s.levels = s.questions.map((_, i) => i < 7 ? 0 : i < 14 ? 1 : 2); });
+
+// Called by each questions/<subject>.js file with its easy, medium and hard questions.
+function addQuestions(id, ...byLevel) {
+  const s = SUBJECTS.find(s => s.id === id);
+  byLevel.forEach((list, level) => list.forEach(q => { s.questions.push(q); s.levels.push(level); }));
+}

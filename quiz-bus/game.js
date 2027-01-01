@@ -90,19 +90,21 @@ const routeOf = id => SUBJECTS.find(s => s.id === id) || MIX;
 const starsFor = n => n >= 9 ? 3 : n >= 7 ? 2 : n >= 5 ? 1 : 0;
 const stars = n => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${i < n ? "on" : ""}" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700 5.700 21.300l1.500-7.100L1.800 9.400 9 8.600z"/></svg>`).join("")}</span>`;
 
-// Questions this child has not seen yet come first; once a subject is used up, it starts again.
-function pick(si, n) {
-  const sub = SUBJECTS[si], all = sub.questions.map((_, i) => i);
+// Picks n questions of one level. Questions this child has not seen yet come first;
+// once a level is used up, it starts again.
+function pick(si, level, n) {
+  const sub = SUBJECTS[si], all = sub.questions.map((_, i) => i).filter(i => sub.levels[i] === level);
   let seen = save.seen[sub.id] || [];
-  const fresh = shuffle(all.filter(i => !seen.includes(i)));
-  let got = fresh.slice(0, n);
-  if (got.length < n) { got = got.concat(shuffle(all.filter(i => !got.includes(i))).slice(0, n - got.length)); seen = []; }
+  let got = shuffle(all.filter(i => !seen.includes(i))).slice(0, n);
+  if (got.length < n) { got = got.concat(shuffle(all.filter(i => !got.includes(i))).slice(0, n - got.length)); seen = seen.filter(i => !all.includes(i)); }
   save.seen[sub.id] = [...new Set([...seen, ...got])];
-  return got.sort((a, b) => a - b).map(q => [si, q, shuffle([0, 1, 2, 3])]);
+  return got.map(q => [si, q, shuffle([0, 1, 2, 3])]);
 }
+const LEVELS = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]; // each round goes from easy to hard
 function start(id) {
   const si = SUBJECTS.findIndex(s => s.id === id);
-  const qs = si < 0 ? shuffle(SUBJECTS.map((_, i) => i)).flatMap(i => pick(i, 1)) : pick(si, ROUND);
+  const mixed = shuffle(SUBJECTS.map((_, i) => i));
+  const qs = LEVELS.flatMap((level, i) => pick(si < 0 ? mixed[i] : si, level, 1));
   store();
   S = { id, qs, i: 0, log: [], picked: null, hid: [], halfUsed: false, over: false };
   render(); scrollTo(0, 0);
